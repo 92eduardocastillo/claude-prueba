@@ -1,26 +1,106 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>claude-prueba</title>
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #111827; color: #f9fafb; text-align: center; padding: 1rem; }
-    button { font: inherit; padding: .7rem 1.4rem; border: 0; border-radius: .5rem; cursor: pointer; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noticias · Tu Empresa (ejemplo)</title>
+<style>
+  :root { --tinta:#15202b; --gris:#5b6773; --fondo:#f6f4ef; --carta:#fff; --acento:#c2410c; --borde:#e4e0d8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,sans-serif; background:var(--fondo); color:var(--tinta); line-height:1.6; }
+  .aviso { background:var(--tinta); color:#fff; font-size:.85rem; text-align:center; padding:.4rem 1rem; }
+  .ancho { max-width:1040px; margin:0 auto; padding:0 1.2rem; }
+  header { border-bottom:3px double var(--tinta); }
+  header .ancho { padding-top:1.6rem; padding-bottom:1rem; }
+  .marca { font-family:Georgia,serif; font-size:clamp(1.8rem,6vw,3rem); margin:0; line-height:1.1; }
+  .lema { color:var(--gris); margin:.3rem 0 1rem; }
+  nav { display:flex; flex-wrap:wrap; gap:.5rem; }
+  nav button { font:inherit; font-size:.9rem; border:1px solid var(--borde); background:var(--carta); color:var(--tinta); padding:.35rem .9rem; border-radius:99px; cursor:pointer; }
+  nav button[aria-pressed="true"] { background:var(--acento); border-color:var(--acento); color:#fff; }
+  h2,h3 { font-family:Georgia,serif; line-height:1.25; margin:.3rem 0 .5rem; }
+  .etiqueta { color:var(--acento); font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+  .portada { display:grid; grid-template-columns:1.2fr 1fr; margin:2rem 0; background:var(--carta); border:1px solid var(--borde); border-radius:.8rem; overflow:hidden; }
+  .portada .imagen { min-height:260px; background:linear-gradient(135deg,#c2410c,#f59e0b 55%,#15202b); }
+  .portada .texto { padding:1.6rem; }
+  .portada h2 { font-size:1.8rem; }
+  .rejilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; margin-bottom:2.5rem; }
+  article.carta { background:var(--carta); border:1px solid var(--borde); border-radius:.8rem; padding:1.2rem; }
+  .meta { color:var(--gris); font-size:.82rem; }
+  summary { cursor:pointer; color:var(--acento); font-weight:600; margin-top:.6rem; }
+  footer { border-top:1px solid var(--borde); color:var(--gris); font-size:.85rem; padding:1.5rem 0; }
+  [hidden] { display:none !important; }
+  @media (max-width:700px) { .portada { grid-template-columns:1fr; } .portada .imagen { min-height:150px; } }
+</style>
 </head>
 <body>
-  <main>
-    <h1>¡Hola desde claude-prueba!</h1>
-    <p>Si ves esto, el despliegue funciona.</p>
-    <button id="boton">Púlsame</button>
-    <p id="salida" aria-live="polite"></p>
-  </main>
-  <script>
-    let n = 0;
-    document.getElementById('boton').addEventListener('click', () => {
-      document.getElementById('salida').textContent = 'Pulsaciones: ' + (++n);
+<div class="aviso">Página de demostración: la empresa y las noticias son de ejemplo.</div>
+<header>
+  <div class="ancho">
+    <h1 class="marca">Noticias de Tu Empresa</h1>
+    <p class="lema">La actualidad de nuestro equipo, productos y proyectos.</p>
+    <nav aria-label="Categorías">
+      <button type="button" data-cat="todas" aria-pressed="true">Todas</button>
+      <button type="button" data-cat="empresa" aria-pressed="false">Empresa</button>
+      <button type="button" data-cat="producto" aria-pressed="false">Producto</button>
+      <button type="button" data-cat="equipo" aria-pressed="false">Equipo</button>
+    </nav>
+  </div>
+</header>
+
+<main class="ancho">
+  <article class="portada noticia" data-cat="empresa">
+    <div class="imagen" role="presentation"></div>
+    <div class="texto">
+      <span class="etiqueta">Empresa · Destacada</span>
+      <h2>Arrancamos el año con una nueva hoja de ruta</h2>
+      <p class="meta">Ejemplo · 3 min de lectura</p>
+      <p>Tres prioridades para los próximos meses: cuidar al cliente, simplificar procesos y lanzar mejor.</p>
+      <details><summary>Leer más</summary><p>Cada área definirá sus objetivos y compartirá avances en este blog. Sustituye este texto por tu noticia real.</p></details>
+    </div>
+  </article>
+
+  <div class="rejilla">
+    <article class="carta noticia" data-cat="producto">
+      <span class="etiqueta">Producto</span>
+      <h3>Nuevo panel de control, más claro y rápido</h3>
+      <p class="meta">Ejemplo · 2 min</p>
+      <p>Rediseñamos la pantalla principal para encontrar lo importante de un vistazo.</p>
+      <details><summary>Leer más</summary><p>Incluye accesos directos, búsqueda mejorada y vista adaptada al móvil.</p></details>
+    </article>
+    <article class="carta noticia" data-cat="equipo">
+      <span class="etiqueta">Equipo</span>
+      <h3>Damos la bienvenida a las nuevas incorporaciones</h3>
+      <p class="meta">Ejemplo · 1 min</p>
+      <p>El equipo crece en desarrollo, diseño y atención al cliente.</p>
+      <details><summary>Leer más</summary><p>Durante las primeras semanas, cada persona tendrá un compañero de referencia.</p></details>
+    </article>
+    <article class="carta noticia" data-cat="empresa">
+      <span class="etiqueta">Empresa</span>
+      <h3>Una oficina con menos papel</h3>
+      <p class="meta">Ejemplo · 2 min</p>
+      <p>Ponemos en marcha medidas sencillas para reducir residuos en el día a día.</p>
+      <details><summary>Leer más</summary><p>Firma digital, menos impresiones y puntos de reciclaje en cada planta.</p></details>
+    </article>
+    <article class="carta noticia" data-cat="producto">
+      <span class="etiqueta">Producto</span>
+      <h3>Lo que hemos aprendido escuchando a clientes</h3>
+      <p class="meta">Ejemplo · 3 min</p>
+      <p>Sus sugerencias marcan las próximas mejoras que vamos a preparar.</p>
+      <details><summary>Leer más</summary><p>Lo más pedido: informes exportables y avisos configurables.</p></details>
+    </article>
+  </div>
+</main>
+
+<footer><div class="ancho">Tu Empresa · Blog de ejemplo</div></footer>
+
+<script>
+  const botones = document.querySelectorAll('nav button');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.noticia').forEach(n => {
+      n.hidden = b.dataset.cat !== 'todas' && n.dataset.cat !== b.dataset.cat;
     });
-  </script>
+  }));
+</script>
 </body>
 </html>
